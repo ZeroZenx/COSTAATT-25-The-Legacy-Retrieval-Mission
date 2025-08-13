@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', sans-serif;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-circus-50 to-pomni-100 dark:from-gray-900 dark:to-gray-800;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .card-flip {
+    perspective: 1000px;
+  }
+  
+  .card-inner {
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+  
+  .card-flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+  
+  .card-front,
+  .card-back {
+    backface-visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .card-back {
+    transform: rotateY(180deg);
+  }
+  
+  .game-card {
+    @apply relative cursor-pointer select-none transition-all duration-300 ease-in-out;
+  }
+  
+  .game-card:hover {
+    @apply scale-105 shadow-lg;
+  }
+  
+  .game-card:active {
+    @apply scale-95;
+  }
+  
+  .game-card.matched {
+    @apply opacity-60 scale-95;
+  }
+  
+  .game-card.flipped {
+    @apply ring-4 ring-circus-400 ring-opacity-50;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+  }
+}
+
